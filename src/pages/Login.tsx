@@ -135,7 +135,7 @@ function RegisterForm({ onBack }: { onBack: () => void }) {
 
   const steps = ['Role', 'Profile', 'Location', 'Livestock', 'Account'];
 
-  if (showSplash) return <WelcomeSplash onDone={() => navigate('/')} />;
+  if (showSplash) return <WelcomeSplash onDone={() => navigate('/dashboard')} />;
 
   return (
     <div className="flex flex-col h-full">
@@ -415,7 +415,7 @@ export default function Login() {
     }
   };
 
-  if (showSplash) return <WelcomeSplash onDone={() => navigate('/')} />;
+  if (showSplash) return <WelcomeSplash onDone={() => navigate('/dashboard')} />;
 
   return (
     <div className="min-h-screen flex font-sans bg-[#f0f4f8]">

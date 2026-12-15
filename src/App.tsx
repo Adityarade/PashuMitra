@@ -279,11 +279,12 @@ function VillageFeed() {
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<WelcomeLanding />} />
       <Route path="/welcome" element={<WelcomeLanding />} />
       <Route path="/login" element={<Login />} />
 
       <Route path="/" element={<Layout />}>
-        <Route index element={<LandingDashboard />} />
+        <Route path="dashboard" element={<LandingDashboard />} />
         <Route path="surveillance" element={<VillageFeed />} />
         <Route path="admin" element={<AdminDashboard />} />
         <Route path="vet" element={<VetDashboard />} />

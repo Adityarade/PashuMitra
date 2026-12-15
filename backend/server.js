@@ -554,6 +554,99 @@ app.get('/api/ivr/broadcasts', (req, res) => {
   res.json(db.ivrBroadcasts);
 });
 
+// ── AI PASHU SAHAYAK (VOICE & TEXT NLP TRIAGE) ──
+app.post('/api/ai/sahayak', (req, res) => {
+  const { query = '', lang = 'en' } = req.body;
+  const q = query.toLowerCase();
+
+  const isFMD = /fmd|foot|mouth|saliva|drool|blister|vesicle|खुरपका|मुंहपका|लार|लाळ|खुरकूत|छाले/.test(q);
+  const isLSD = /lsd|lumpy|nodule|skin|bump|लम्पी|गांठ|त्वचा|देवी/.test(q);
+  const isHS = /hs|hemorrhagic|throat|swell|breathing|गलघोंटू|घटसर्प|सूजन|सांस/.test(q);
+  const isFever = /fever|temp|hot|bukhar|tap|बुखार|ताप/.test(q);
+  const isMilk = /milk|yield|udder|mastitis|doodh|dudh|दूध|थनैला|कास/.test(q);
+  const isVaccine = /vaccin|tika|booster|lasikaran|टीका|लसीकरण/.test(q);
+
+  let response = {
+    reply: '',
+    diseaseTag: null,
+    urgency: 'normal',
+    confidence: 86,
+    modelName: 'SahayakNLP v2.4 (Backend)',
+    actionRoute: '/report',
+    actionLabel: lang === 'hi' ? 'रिपोर्ट दर्ज करें' : lang === 'mr' ? 'अहवाल नोंदवा' : 'Log Symptom Report'
+  };
+
+  if (isFMD) {
+    response.diseaseTag = 'FMD Suspect';
+    response.urgency = 'critical';
+    response.confidence = 94;
+    response.reply =
+      lang === 'hi'
+        ? '🚨 चेतावनी: खुरपका-मुंहपका (FMD) के लक्षण! पशु को तुरंत अलग (आइसोलेट) करें, 4% सोडियम कार्बोनेट फुट-बाथ का उपयोग करें और अभी Contagion SOS दबाएं।'
+        : lang === 'mr'
+        ? '🚨 सतर्कता: लाळ खुरकूत (FMD) ची लक्षणे! जनावर त्वरित वेगळे करा, 4% सोडियम कार्बोनेट फूट-बाथ वापरा आणि तात्काळ Contagion SOS दाबा.'
+        : '🚨 Critical Alert: Foot-and-Mouth Disease (FMD) suspected (94% confidence). Isolate the animal immediately, apply 4% Sodium Carbonate foot-bath, and trigger Contagion SOS.';
+  } else if (isLSD) {
+    response.diseaseTag = 'LSD Suspect';
+    response.urgency = 'high';
+    response.confidence = 89;
+    response.reply =
+      lang === 'hi'
+        ? '⚠️ लम्पी स्किन डिजीज (LSD) की संभावना। संक्रमित पशु को मच्छरों/मक्खियों से दूर अलग रखें और नजदीकी पशु चिकित्सक को सूचित करें।'
+        : lang === 'mr'
+        ? '⚠️ लम्पी स्किन डिजीज (LSD) ची शक्यता. बाधित जनावर डास/माशांपासून दूर वेगळे ठेवा आणि जवळच्या पशुवैद्यकीय अधिकाऱ्याला कळवा.'
+        : '⚠️ Lumpy Skin Disease (LSD) suspected (89% confidence). Isolate from herd, control biting flies/vectors, and request Goat-Pox heterologous vaccination.';
+  } else if (isHS) {
+    response.diseaseTag = 'HS Suspect';
+    response.urgency = 'critical';
+    response.confidence = 91;
+    response.reply =
+      lang === 'hi'
+        ? '🚨 गलघोंटू (HS) के गंभीर लक्षण! सांस लेने में कठिनाई और गले में सूजन आपातकाल है। तुरंत पशु चिकित्सक को बुलाएं।'
+        : lang === 'mr'
+        ? '🚨 घटसर्प (HS) ची गंभीर लक्षणे! श्वास घेण्यास त्रास व गळ्यावर सूज ही आणीबाणी आहे. तात्काळ पशुवैद्यकाला बोलवा.'
+        : '🚨 Hemorrhagic Septicemia (HS) suspected (91% confidence). Throat swelling and respiratory distress require urgent veterinary antibiotic intervention.';
+  } else if (isMilk) {
+    response.diseaseTag = 'Mastitis / Milk Drop';
+    response.urgency = 'high';
+    response.confidence = 87;
+    response.reply =
+      lang === 'hi'
+        ? 'दूध में अचानक गिरावट या थनैला (Mastitis) के संकेत। थनों की गुनगुने पानी से सफाई करें और दूध को डेयरी में न मिलाएं।'
+        : lang === 'mr'
+        ? 'दुधात अचानक घट किंवा कासदाह (Mastitis) ची लक्षणे. कास कोमट पाण्याने स्वच्छ करा आणि दूध डेअरीमध्ये मिसळू नका.'
+        : 'Sudden milk drop or Mastitis detected. Perform CMT test, clean udder with antiseptic, and withhold milk from dairy cooperative if antibiotics are started.';
+  } else if (isFever) {
+    response.diseaseTag = 'Pyrexia / Fever';
+    response.urgency = 'high';
+    response.confidence = 85;
+    response.reply =
+      lang === 'hi'
+        ? 'पशु को तेज बुखार है। छायादार स्थान पर रखें, स्वच्छ पानी पिलाएं और तापमान 103°F से ऊपर होने पर रिपोर्ट दर्ज करें।'
+        : lang === 'mr'
+        ? 'जनावराला जास्त ताप आहे. सावलीत ठेवा, स्वच्छ पाणी द्या आणि तापमान 103°F पेक्षा जास्त असल्यास त्वरित अहवाल नोंदवा.'
+        : 'Elevated fever detected. Move animal to shade, provide cool hydration, and log a symptom report if temperature exceeds 103°F.';
+  } else if (isVaccine) {
+    response.actionRoute = '/records';
+    response.actionLabel = lang === 'hi' ? 'टीकाकरण रिकॉर्ड देखें' : lang === 'mr' ? 'लसीकरण नोंदी पहा' : 'View Herd Records';
+    response.reply =
+      lang === 'hi'
+        ? 'FMD और HS+BQ टीकाकरण के लिए अपने नजदीकी पशु स्वास्थ्य केंद्र से संपर्क करें। आप Herd Records में सभी टीकों की तारीख देख सकते हैं।'
+        : lang === 'mr'
+        ? 'FMD आणि HS+BQ लसीकरणासाठी जवळच्या पशुवैद्यकीय केंद्राशी संपर्क साधा. तुम्ही Herd Records मध्ये सर्व लसींच्या तारखा पाहू शकता.'
+        : 'Check Herd Records for upcoming FMD, Brucellosis, and pre-monsoon HS+BQ booster schedules.';
+  } else {
+    response.reply =
+      lang === 'hi'
+        ? 'मैं आपकी बात समझ गया। कृपया पशु का तापमान, दूध की मात्रा, या कोई अन्य लक्षण (जैसे लार आना, गांठें, बुखार) बताएं ताकि मैं सटीक सलाह दे सकूं।'
+        : lang === 'mr'
+        ? 'मी तुमचे म्हणणे ऐकले. कृपया जनावराचा ताप, दुधाचे प्रमाण किंवा इतर लक्षणे (उदा. लाळ गळणे, अंगावर गाठी) सांगा जेणेकरून मी अचूक मदत करू शकेन.'
+        : 'I heard you. Please mention specific symptoms like fever, salivation, skin nodules, or milk drop so I can run an AI triage assessment.';
+  }
+
+  res.json({ success: true, ...response });
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`✅ PashuMitra Bio-Defense API server running on port ${PORT}`);

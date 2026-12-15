@@ -420,48 +420,62 @@ export default function Login() {
   return (
     <div className="min-h-screen flex font-sans bg-[#f0f4f8]">
       {/* ── Left Hero Panel ── */}
-      <div className="hidden lg:flex flex-col flex-1 relative overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&q=80&w=1200" alt="Livestock" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-950/92 via-primary-900/78 to-emerald-900/55" />
+      <div className="hidden lg:flex flex-col justify-between flex-1 relative overflow-hidden bg-gradient-to-br from-slate-950 via-primary-950 to-emerald-950 p-10">
+        {/* Subtle Decorative Glows */}
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 p-8">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center">
-              <Shield size={20} className="text-white" />
-            </div>
-            <div>
-              <h1 className="font-black text-white text-base leading-none">PashuMitra</h1>
-              <p className="text-[9px] text-primary-300 font-bold uppercase tracking-widest">Bio-Defense Network</p>
-            </div>
+        {/* Top Brand */}
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-primary-600 flex items-center justify-center shadow-lg shadow-emerald-900/40">
+            <Shield size={22} className="text-white" />
+          </div>
+          <div>
+            <h1 className="font-black text-white text-lg tracking-tight leading-none">PashuMitra</h1>
+            <p className="text-[10px] text-emerald-300 font-bold uppercase tracking-[0.2em] mt-1">Bio-Defense Network</p>
           </div>
         </div>
 
-        <div className="relative z-10 flex-1 flex flex-col justify-center px-10 pb-8">
-          <div className="inline-flex items-center gap-2 bg-emerald-400/20 border border-emerald-400/30 rounded-full px-3 py-1 mb-5 w-max">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">Secured Government Portal</span>
+        {/* Center Hero Content */}
+        <div className="relative z-10 max-w-lg my-auto py-8">
+          <div className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 rounded-full px-3.5 py-1.5 mb-6">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Secured Government Portal · SIH 2026</span>
           </div>
-          <h2 className="text-3xl font-black text-white leading-tight mb-3">
-            Protecting India's<br /><span className="text-emerald-300">Livestock Economy</span>
+
+          <h2 className="text-4xl xl:text-5xl font-black text-white leading-[1.12] tracking-tight mb-4">
+            Protecting India&apos;s<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-teal-200">
+              Livestock Economy
+            </span>
           </h2>
-          <p className="text-primary-200 text-xs leading-relaxed max-w-xs mb-8">
-            Real-time bio-surveillance, PyTorch AI disease triage, and automated farmer alert systems.
+
+          <p className="text-slate-300 text-sm leading-relaxed mb-8 max-w-md">
+            Real-time bio-surveillance, AI-assisted disease triage, voice-enabled Pashu Sahayak, and automated farmer alert systems.
           </p>
-          <div className="grid grid-cols-3 gap-2.5">
-            {[{ val: '42+', label: 'Clusters', icon: <Wifi size={14} /> }, { val: '12K+', label: 'Animals', icon: <Star size={14} /> }, { val: '84%', label: 'Immunity', icon: <Shield size={14} /> }].map((s) => (
-              <div key={s.label} className="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3 text-center">
-                <div className="flex justify-center text-emerald-300 mb-1">{s.icon}</div>
-                <p className="text-xl font-black text-white">{s.val}</p>
-                <p className="text-[9px] text-primary-300 font-bold uppercase mt-0.5">{s.label}</p>
+
+          <div className="grid grid-cols-3 gap-3.5">
+            {[
+              { val: '42+', label: 'Clusters', icon: <Wifi size={16} /> },
+              { val: '12K+', label: 'Animals', icon: <Star size={16} /> },
+              { val: '84%', label: 'Immunity', icon: <Shield size={16} /> },
+            ].map((s) => (
+              <div key={s.label} className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
+                <div className="flex justify-center text-emerald-400 mb-1.5">{s.icon}</div>
+                <p className="text-2xl font-black text-white tracking-tight">{s.val}</p>
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="relative z-10 border-t border-white/10 px-10 py-4 flex items-center gap-4">
-          <p className="text-[9px] text-primary-400 font-bold uppercase tracking-widest">Backed by</p>
+        {/* Bottom Badges */}
+        <div className="relative z-10 border-t border-white/10 pt-5 flex items-center gap-3 flex-wrap">
+          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mr-1">Backed by</p>
           {['INAPH', 'NLM', 'DAHD', 'NIC'].map((g) => (
-            <span key={g} className="text-[10px] font-black text-white/50 border border-white/15 px-2.5 py-1 rounded-lg">{g}</span>
+            <span key={g} className="text-[11px] font-black text-slate-300 bg-white/5 border border-white/10 px-3 py-1 rounded-lg">
+              {g}
+            </span>
           ))}
         </div>
       </div>

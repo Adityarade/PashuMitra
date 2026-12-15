@@ -4,7 +4,7 @@ import {
   Shield, CheckCircle, User, Lock, LogIn, ChevronDown,
   Camera, MapPin, Phone, ChevronLeft, ChevronRight,
   Tractor, Stethoscope, Building2, ArrowRight,
-  Eye, EyeOff, Globe, Wifi, Star
+  Eye, EyeOff, Globe, Wifi, Star, Volume2
 } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { api } from '../services/api';
@@ -488,22 +488,64 @@ export default function Login() {
             <span className="font-black text-gray-900 text-sm">PashuMitra</span>
           </div>
           <div className="hidden lg:block" />
-          <div className="relative">
-            <button onClick={() => setLangOpen(!langOpen)} className="flex items-center gap-1.5 border border-gray-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors">
-              <Globe size={12} className="text-primary-700" />{currentLang.label}<ChevronDown size={11} className="text-gray-400" />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const msg =
+                  lang === 'hi'
+                    ? 'पशुमित्र में आपका स्वागत है। कृपया अपनी भूमिका चुनें: किसान, पशु चिकित्सक, या अधिकारी, और लॉगिन करें।'
+                    : lang === 'mr'
+                    ? 'पशुमित्र मध्ये तुमचे स्वागत आहे. कृपया तुमची भूमिका निवडा: शेतकरी, पशुवैद्य, किंवा अधिकारी, आणि लॉगिन करा.'
+                    : 'Welcome to PashuMitra. Please select your role: Farmer, Field Vet, or Officer, and sign in.';
+                const u = new SpeechSynthesisUtterance(msg);
+                u.lang = lang === 'hi' ? 'hi-IN' : lang === 'mr' ? 'mr-IN' : 'en-IN';
+                window.speechSynthesis.speak(u);
+              }}
+              className="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl px-2.5 py-1.5 text-xs font-bold hover:bg-emerald-100 transition-colors"
+              title="Listen to Voice Guide"
+            >
+              <Volume2 size={13} />
+              <span>{lang === 'hi' ? 'सुनें' : lang === 'mr' ? 'ऐका' : 'Listen'}</span>
             </button>
-            {langOpen && (
-              <>
-                <div className="fixed inset-0 z-40" onClick={() => setLangOpen(false)} />
-                <div className="absolute right-0 mt-1 w-28 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden py-1">
-                  {langOptions.map((l) => (
-                    <button key={l.code} onClick={() => { setLang(l.code); setLangOpen(false); }} className={`w-full text-left px-3 py-1.5 text-xs font-bold hover:bg-primary-50 flex justify-between ${lang === l.code ? 'text-primary-700 bg-primary-50/60' : 'text-gray-600'}`}>
-                      {l.label}<span className="text-gray-400">{l.short}</span>
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
+            <div className="relative">
+              <button onClick={() => setLangOpen(!langOpen)} className="flex items-center gap-1.5 border border-gray-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors">
+                <Globe size={12} className="text-primary-700" />{currentLang.label}<ChevronDown size={11} className="text-gray-400" />
+              </button>
+              {langOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setLangOpen(false)} />
+                  <div className="absolute right-0 mt-1 w-28 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden py-1">
+                    {langOptions.map((l) => (
+                      <button
+                        key={l.code}
+                        onClick={() => {
+                          setLang(l.code);
+                          setLangOpen(false);
+                          if ('speechSynthesis' in window) {
+                            window.speechSynthesis.cancel();
+                            const msg =
+                              l.code === 'hi'
+                                ? 'हिन्दी भाषा चुनी गई है। कृपया अपनी भूमिका चुनें।'
+                                : l.code === 'mr'
+                                ? 'मराठी भाषा निवडली आहे. कृपया तुमची भूमिका निवडा.'
+                                : 'English selected. Please choose your role.';
+                            const u = new SpeechSynthesisUtterance(msg);
+                            u.lang = l.code === 'hi' ? 'hi-IN' : l.code === 'mr' ? 'mr-IN' : 'en-IN';
+                            window.speechSynthesis.speak(u);
+                          }
+                        }}
+                        className={`w-full text-left px-3 py-1.5 text-xs font-bold hover:bg-primary-50 flex justify-between ${lang === l.code ? 'text-primary-700 bg-primary-50/60' : 'text-gray-600'}`}
+                      >
+                        {l.label}<span className="text-gray-400">{l.short}</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 

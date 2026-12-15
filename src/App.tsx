@@ -15,8 +15,10 @@ import Login from './pages/Login';
 import LandingDashboard from './pages/LandingDashboard';
 import { api } from './services/api';
 import type { SurveillanceStats, Incident } from './services/api';
+import { useLang } from './context/LangContext';
 
 function VillageFeed() {
+  const { lang, t } = useLang();
   const navigate = useNavigate();
   const [stats, setStats] = useState<SurveillanceStats>({
     monitoredClusters: 42,
@@ -91,7 +93,7 @@ function VillageFeed() {
       <div className="flex items-center gap-4 border-b border-gray-100 pb-4">
         <h2 className="flex items-center gap-2 font-black text-gray-900 text-lg">
           <Layers className="text-primary-700" size={20} />
-          Village Bio-Surveillance Feed
+          {t.villageFeeed}
         </h2>
         <span className="bg-primary-50 text-primary-800 px-3 py-1 rounded-full text-xs font-bold border border-primary-200">
           Zone 4B Active Grid
@@ -163,7 +165,7 @@ function VillageFeed() {
           className="bg-primary-800 hover:bg-primary-900 text-white px-5 py-3 rounded-2xl font-bold text-xs shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50 flex-shrink-0"
         >
           <RefreshCw size={16} className={isSyncing ? 'animate-spin' : ''} />
-          {isSyncing ? 'Syncing Telemetry...' : 'Sync Now'}
+          {isSyncing ? (lang === 'hi' ? 'सिंक हो रहा है...' : lang === 'mr' ? 'सिंक होत आहे...' : 'Syncing Telemetry...') : t.syncNow}
         </button>
       </div>
 
@@ -177,7 +179,7 @@ function VillageFeed() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-gray-200 rounded-3xl p-5 shadow-sm relative overflow-hidden">
           <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Monitored Clusters</p>
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t.monitored}</p>
           <p className="text-3xl font-black text-gray-900 mb-1">{stats.monitoredClusters}</p>
           <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
             <CheckCircle size={15} /> {stats.telemetryOnline}% telemetry online
@@ -186,7 +188,7 @@ function VillageFeed() {
 
         <div className="bg-white border border-gray-200 rounded-3xl p-5 shadow-sm relative overflow-hidden">
           <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(225,29,72,0.5)]"></div>
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Suspected Flags Today</p>
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t.suspectedFlags}</p>
           <div className="flex items-baseline gap-2 mb-1">
             <p className="text-3xl font-black text-red-600">{stats.suspectedFlagsToday}</p>
             <span className="text-xs font-semibold text-gray-500">Specimens</span>
@@ -197,7 +199,7 @@ function VillageFeed() {
         </div>
 
         <div className="bg-white border border-gray-200 rounded-3xl p-5 shadow-sm relative overflow-hidden">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Quarantined Farms</p>
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t.quarantinedFarms}</p>
           <p className="text-3xl font-black text-gray-900 mb-1">{stats.quarantinedFarms}</p>
           <p className="text-xs font-bold text-gray-500">
             Bovine ({stats.bovineQuarantined}) • Caprine ({stats.caprineQuarantined})
@@ -205,7 +207,7 @@ function VillageFeed() {
         </div>
 
         <div className="bg-white border border-gray-200 rounded-3xl p-5 shadow-sm relative overflow-hidden">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Immunity Coverage</p>
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t.immunityCoverage}</p>
           <p className="text-3xl font-black text-primary-800 mb-1">{stats.immunityCoverage}%</p>
           <div className="w-full bg-gray-100 h-1.5 rounded-full mt-2">
             <div className="bg-primary-600 h-full rounded-full" style={{ width: `${stats.immunityCoverage}%` }}></div>

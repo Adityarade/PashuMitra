@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { api } from '../services/api';
 import type { Incident, SurveillanceStats, SIRSimulationResult, AIStatusReport } from '../services/api';
+import { useLang } from '../context/LangContext';
 
 function SpatialRiskRadar() {
   const [simDay, setSimDay] = useState<number>(0);
@@ -228,6 +229,7 @@ function SpatialRiskRadar() {
 }
 
 export default function AdminDashboard() {
+  const { lang } = useLang();
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [stats, setStats] = useState<SurveillanceStats | null>(null);
   const [aiStatus, setAiStatus] = useState<AIStatusReport | null>(null);
@@ -279,7 +281,7 @@ export default function AdminDashboard() {
           <div className="flex items-center gap-2.5">
             <ShieldAlert className="text-red-600" size={24} />
             <span className="text-red-700 font-black text-xs uppercase tracking-wider">
-              Bio-Defense Vector Tier 1 Containment Active
+              {lang === 'hi' ? 'बायो-डिफेंस वेक्टर टियर 1 नियंत्रण सक्रिय' : lang === 'mr' ? 'बायो-डिफेन्स वेक्टर टियर १ नियंत्रण सक्रिय' : 'Bio-Defense Vector Tier 1 Containment Active'}
             </span>
           </div>
           <span className="bg-red-600 text-white px-3 py-1 rounded-full text-xs font-black shadow-sm">

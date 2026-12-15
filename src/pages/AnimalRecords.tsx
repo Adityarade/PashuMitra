@@ -8,8 +8,10 @@ import {
 } from 'lucide-react';
 import { api } from '../services/api';
 import type { AnimalProfile, MRLCalculationResult } from '../services/api';
+import { useLang } from '../context/LangContext';
 
 export default function AnimalRecords() {
+  const { lang } = useLang();
   const [searchParams] = useSearchParams();
   const [animals, setAnimals] = useState<AnimalProfile[]>([]);
   const [selectedAnimal, setSelectedAnimal] = useState<AnimalProfile | null>(null);
@@ -415,7 +417,9 @@ export default function AnimalRecords() {
       {/* Top Bar with Search & Add */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-black text-gray-900">National Herd Telemetry & Records</h1>
+          <h1 className="text-2xl font-black text-gray-900">
+            {lang === 'hi' ? 'राष्ट्रीय पशुधन टेलीमेट्री और रिकॉर्ड' : lang === 'mr' ? 'राष्ट्रीय पशुधन टेलीमेट्री व नोंदी' : 'National Herd Telemetry & Records'}
+          </h1>
           <p className="text-xs text-gray-500 font-medium">Bharat Pashudhan System & INAPH Real-Time Electronic Health Book</p>
         </div>
 
@@ -435,7 +439,7 @@ export default function AnimalRecords() {
             onClick={() => setIsModalOpen(true)}
             className="bg-primary-800 hover:bg-primary-900 text-white px-4 py-2 rounded-xl text-xs font-black shadow-sm flex items-center gap-1.5 flex-shrink-0"
           >
-            <Plus size={16} /> Add Animal
+            <Plus size={16} /> {lang === 'hi' ? 'पशु जोड़ें' : lang === 'mr' ? 'जनावर जोडा' : 'Add Animal'}
           </button>
         </div>
       </div>

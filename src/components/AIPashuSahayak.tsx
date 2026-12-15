@@ -101,9 +101,16 @@ export default function AIPashuSahayak() {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
 
-    const cleanText = textToSpeak.replace(/[🚨•✓⚠]/g, '').slice(0, 220);
+    const cleanText = textToSpeak.replace(/[🚨•✓⚠]/g, '').slice(0, 260);
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.lang = lang === 'hi' ? 'hi-IN' : lang === 'mr' ? 'mr-IN' : 'en-IN';
+    const targetLang = lang === 'hi' ? 'hi-IN' : lang === 'mr' ? 'mr-IN' : 'en-IN';
+    utterance.lang = targetLang;
+
+    const voices = window.speechSynthesis.getVoices();
+    const matchedVoice =
+      voices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+      voices.find(v => v.lang.toLowerCase().startsWith(lang === 'hi' ? 'hi' : lang === 'mr' ? 'mr' : 'en'));
+    if (matchedVoice) utterance.voice = matchedVoice;
 
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);

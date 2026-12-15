@@ -13,6 +13,7 @@ import AnimalRecords from './pages/AnimalRecords';
 import ReportDisease from './pages/ReportDisease';
 import Login from './pages/Login';
 import LandingDashboard from './pages/LandingDashboard';
+import WelcomeLanding from './pages/WelcomeLanding';
 import { api } from './services/api';
 import type { SurveillanceStats, Incident } from './services/api';
 import { useLang } from './context/LangContext';
@@ -278,6 +279,7 @@ function VillageFeed() {
 function App() {
   return (
     <Routes>
+      <Route path="/welcome" element={<WelcomeLanding />} />
       <Route path="/login" element={<Login />} />
 
       <Route path="/" element={<Layout />}>
